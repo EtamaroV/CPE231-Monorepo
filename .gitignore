@@ -13,6 +13,23 @@ data/output/*
 docs/figures/*
 !docs/figures/.gitkeep
 
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+*.fdb_latexmk
+*.fls
+*.bbl
+*.blg
+*.bcf
+*.run.xml
+*.idx
+*.ilg
+*.ind
+
+*.pdf
+
 .DS_Store
 .vscode/
 .idea/
