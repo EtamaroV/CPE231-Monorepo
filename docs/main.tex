@@ -4,4 +4,41 @@
 \usepackage{graphicx}
 \usepackage{hyperref}
 
+\usepackage{fontspec}
+\usepackage{polyglossia}
+
+\setmainlanguage{thai}
+\setotherlanguage{english}
+
+\XeTeXlinebreaklocale "th"
+
+\defaultfontfeatures{Mapping=tex-text}
+
+\setmainfont{ChulabhornLikitText-Regular}[
+    Path       = ./fonts/,
+    Extension  = .ttf,
+    BoldFont   = ChulabhornLikitText-Bold
+]
+
+\newfontface\displayfont{ChulabhornLikitDisplay-Medium}[
+    Path      = ./fonts/,
+    Extension = .ttf
+]
+
+\newfontface\mediumfont{ChulabhornLikitText-Medium}[
+    Path      = ./fonts/,
+    Extension = .ttf
+]
+\newfontface\lightfont{ChulabhornLikitText-Light}[
+    Path      = ./fonts/,
+    Extension = .ttf
+]
+
 \title{การออกแบบและการทดลองเพื่อวัดประสิทธิภาพของอัลกอริทึมการเรียงลําดับ}
+
+\begin{document}
+
+\input{chapters/00_cover}
+\clearpage
+
+\end{document}
