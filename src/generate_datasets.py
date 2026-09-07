@@ -3,9 +3,10 @@ import random
 
 
 n = int(input("Number of values: "))
+s = int(input("input seed:"))
 
 os.makedirs("datasets", exist_ok=True)
-random.seed(2312026)
+random.seed(s)
 
 with open(f"datasets/random_{n}.txt", "w") as file:
     for _ in range(n):
