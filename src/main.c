@@ -42,9 +42,18 @@ double benchmarkSort( const char *name, SortFunction sortFunction, const int *or
 }
 
 int main(void)
-{
+{   
+    int datasetNumber;
+
+    printf("Enter dataset number: ");
+    scanf("%d",&datasetNumber);
+
+    char datasetFilename[100];
+    snprintf(datasetFilename, sizeof(datasetFilename), "./datasets/random_%d.txt", datasetNumber);
+
+    FILE *file = fopen(datasetFilename, "r");
     
-    FILE *file = fopen("./datasets/random_50.txt", "r");
+    // FILE *file = fopen("./datasets/random_50.txt", "r");
 
     if (file == NULL) {
         perror("Cannot open dataset");
@@ -81,9 +90,7 @@ int main(void)
     fclose(file);
 
     char filename[100];
-
-    snprintf(filename, sizeof(filename),
-            "sorting_%d_results.csv", count);
+    snprintf(filename, sizeof(filename),"sorting_%d_results.csv", datasetNumber);
 
     FILE *csv = fopen(filename, "w");
 
@@ -92,7 +99,9 @@ int main(void)
         free(set);
         return 1;
     }
+    fprintf(csv, "algorithm,round,dataset_size,elapsed_seconds\n");
 
+    
     printf("Dataset size: %d\n\n", count);
 
     for(int i = 0;i<10;i++){
@@ -121,5 +130,7 @@ int main(void)
     }
 
     free(set);
+    fclose(csv);
     return 0;
+
 }
