@@ -38,16 +38,24 @@ void merge(int* set, int l,int m, int r){
     }
 }
 
-
-
-
-void mergeSort(int l,int r, int* set){
+void recursive_mergeSort(int l,int r, int* set){
     // printf("recieved : %d", set[l]);
     if (l < r){
         int m = l + (r-l)/2;
-        mergeSort(l,m,set);
-        mergeSort(m+1,r,set);
+        recursive_mergeSort(l,m,set);
+        recursive_mergeSort(m+1,r,set);
 
         merge(set,l,m,r);
     }
+}
+
+
+
+void mergeSort(int count,int* set){
+    int l = 0;
+    int r = count - 1;
+    recursive_mergeSort(l, r, set);
+    // for(int i = 0;i<count;i++){
+    //     printf("%d\n",set[i]);
+    // }
 }

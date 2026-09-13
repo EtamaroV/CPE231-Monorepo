@@ -10,7 +10,7 @@ void selectionSort(int count, int* set){
                 minIndex = j;
             }
         }
-        printf("switch : %d : %d\n",set[i], set[minIndex]);
+        //printf("switch : %d : %d\n",set[i], set[minIndex]);
         temp = set[i];
         set[i] = set[minIndex];
         set[minIndex] = temp;

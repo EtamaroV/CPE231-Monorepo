@@ -24,10 +24,24 @@ int partition(int* set, int l, int r){
    return i;
 }
 
-void quickSort( int l, int r,int* set){
+// void quickSort( int l, int r,int* set){
+//     if (l < r){
+//     int pivot = partition(set,l,r);
+//     quickSort(l,pivot-1,set);
+//     quickSort(pivot+1,r,set);
+//     }
+// }
+
+void recursive_quicksort(int l, int r,int* set){
     if (l < r){
     int pivot = partition(set,l,r);
-    quickSort(l,pivot-1,set);
-    quickSort(pivot+1,r,set);
+    recursive_quicksort(l,pivot-1,set);
+    recursive_quicksort(pivot+1,r,set);
     }
+}
+
+void quickSort( int count,int* set){
+    int l = 0;
+    int r = count -1;
+    recursive_quicksort(l,r,set);
 }
