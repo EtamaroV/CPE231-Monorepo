@@ -11,7 +11,7 @@
 
 typedef void (*SortFunction)(int, int *);
 
-double benchmarkSort( const char *name, SortFunction sortFunction, const int *original,int count){
+double benchmarkSort( const char *name, SortFunction sortFunction, const int *original,int count,FILE *csv,int round){
     int *copy = malloc(count * sizeof(int));
 
     if (copy == NULL) {
@@ -34,14 +34,17 @@ double benchmarkSort( const char *name, SortFunction sortFunction, const int *or
 
     printf("%-15s: %.9f seconds\n", name, elapsed);
 
+    /* บันทึกหนึ่งแถวลง CSV */
+    fprintf(csv, "%s,%d,%d,%.9f\n",name, round, count, elapsed);
+
     free(copy);
     return elapsed;
 }
 
 int main(void)
 {
+    
     FILE *file = fopen("./datasets/random_50.txt", "r");
-    FILE *csv = fopen("sorting_results.csv", "w");
 
     if (file == NULL) {
         perror("Cannot open dataset");
@@ -77,31 +80,44 @@ int main(void)
 
     fclose(file);
 
+    char filename[100];
+
+    snprintf(filename, sizeof(filename),
+            "sorting_%d_results.csv", count);
+
+    FILE *csv = fopen(filename, "w");
+
+    if (csv == NULL) {
+        perror("Cannot create CSV file");
+        free(set);
+        return 1;
+    }
+
     printf("Dataset size: %d\n\n", count);
 
     for(int i = 0;i<10;i++){
         printf("round %d :",i);
-        benchmarkSort("Bubble Sort", bubbleSort, set, count);
+        benchmarkSort("Bubble Sort", bubbleSort, set, count, csv,i+1);
     }
 
     for(int i = 0;i<10;i++){
         printf("round %d :",i);
-        benchmarkSort("Insertion Sort", insertionSort, set, count);
+        benchmarkSort("Insertion Sort", insertionSort, set, count, csv,i+1);
     }
 
     for(int i = 0;i<10;i++){
         printf("round %d :",i);
-        benchmarkSort("Merge Sort", mergeSort, set, count);
+        benchmarkSort("Merge Sort", mergeSort, set, count, csv,i+1);
     }
 
     for(int i = 0;i<10;i++){
         printf("round %d :",i);
-        benchmarkSort("Quick Sort", quickSort, set, count);
+        benchmarkSort("Quick Sort", quickSort, set, count, csv,i+1);
     }
 
     for(int i = 0;i<10;i++){
         printf("round %d :",i);
-        benchmarkSort("Selection Sort", selectionSort, set, count);
+        benchmarkSort("Selection Sort", selectionSort, set, count, csv,i+1);
     }
 
     free(set);
