@@ -1,5 +1,3 @@
-#include <stdio.h>
-
 void selectionSort(int count, int *set)
 {
     int minIndex;

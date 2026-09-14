@@ -1,7 +1,3 @@
-#include <stdio.h>
-#include <stdlib.h>
-
-
 void swap(int* set, int p1,int p2){
     if (p1 == p2) return;
     int temp = set[p1];
@@ -23,14 +19,6 @@ int partition(int* set, int l, int r){
    swap(set,i,r);
    return i;
 }
-
-// void quickSort( int l, int r,int* set){
-//     if (l < r){
-//     int pivot = partition(set,l,r);
-//     quickSort(l,pivot-1,set);
-//     quickSort(pivot+1,r,set);
-//     }
-// }
 
 void recursive_quicksort(int l, int r,int* set){
     if (l < r){
