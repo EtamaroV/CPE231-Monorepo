@@ -6,9 +6,12 @@ build/*
 *.out
 
 data/input/*
-data/output/*
+
 !data/input/.gitkeep
 !data/output/.gitkeep
+
+src/main.dSYM/*
+*.dSYM
 
 docs/figures/*
 !docs/figures/.gitkeep

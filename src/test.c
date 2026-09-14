@@ -76,9 +76,7 @@ double benchmarkSort(
 
     clock_gettime(CLOCK_MONOTONIC, &end);
 
-    double elapsed =
-        (end.tv_sec - start.tv_sec) +
-        (end.tv_nsec - start.tv_nsec) / 1000000000.0;
+    double elapsed = (end.tv_sec - start.tv_sec) + (end.tv_nsec - start.tv_nsec) / 1000000000.0;
 
     printf("%-15s: %.9f seconds\n", name, elapsed);
 
@@ -97,26 +95,11 @@ int main(void)
     char sortedFilename[100];
     char reverseFilename[100];
 
-    snprintf(
-        randomFilename,
-        sizeof(randomFilename),
-        "./datasets/random_%d.txt",
-        datasetNumber
-    );
+    snprintf( randomFilename, sizeof(randomFilename), "./datasets/random_%d.txt", datasetNumber);
 
-    snprintf(
-        sortedFilename,
-        sizeof(sortedFilename),
-        "./datasets/sorted_%d.txt",
-        datasetNumber
-    );
+    snprintf( sortedFilename, sizeof(sortedFilename), "./datasets/sorted_%d.txt", datasetNumber);
 
-    snprintf(
-        reverseFilename,
-        sizeof(reverseFilename),
-        "./datasets/reverse_%d.txt",
-        datasetNumber
-    );
+    snprintf( reverseFilename, sizeof(reverseFilename), "./datasets/reverse_%d.txt", datasetNumber);
 
     int *randomSet = NULL;
     int *sortedSet = NULL;
@@ -143,12 +126,7 @@ int main(void)
 
     char filename[100];
 
-    snprintf(
-        filename,
-        sizeof(filename),
-        "sorting_%d_results.csv",
-        datasetNumber
-    );
+    snprintf( filename, sizeof(filename), "../data/output/sorting_%d_results.csv", datasetNumber);
 
     FILE *csv = fopen(filename, "w");
 

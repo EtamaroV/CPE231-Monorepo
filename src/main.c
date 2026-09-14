@@ -90,7 +90,7 @@ int main(void)
     fclose(file);
 
     char filename[100];
-    snprintf(filename, sizeof(filename),"sorting_%d_results.csv", datasetNumber);
+    snprintf(filename,sizeof(filename),"../data/input/sorting_%d_results.csv", datasetNumber);
 
     FILE *csv = fopen(filename, "w");
 
