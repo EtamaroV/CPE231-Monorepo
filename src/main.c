@@ -11,7 +11,53 @@
 
 typedef void (*SortFunction)(int, int *);
 
-double benchmarkSort( const char *name, SortFunction sortFunction, const int *original,int count,FILE *csv,int round){
+/* ฟังก์ชันโหลด Dataset */
+int loadDataset(const char *filename, int **set, int *count)
+{
+    FILE *file = fopen(filename, "r");
+
+    if (file == NULL) {
+        perror("Cannot open dataset");
+        return 0;
+    }
+
+    int capacity = 10;
+    *count = 0;
+    *set = malloc(capacity * sizeof(int));
+
+    if (*set == NULL) {
+        fclose(file);
+        return 0;
+    }
+
+    while (fscanf(file, "%d", &(*set)[*count]) == 1) {
+        (*count)++;
+
+        if (*count == capacity) {
+            capacity *= 2;
+
+            int *newSet = realloc(*set, capacity * sizeof(int));
+
+            if (newSet == NULL) {
+                free(*set);
+                fclose(file);
+                return 0;
+            }
+
+            *set = newSet;
+        }
+    }
+
+    fclose(file);
+    return 1;
+}
+
+double benchmarkSort(
+    const char *name,
+    SortFunction sortFunction,
+    const int *original,
+    int count
+) {
     int *copy = malloc(count * sizeof(int));
 
     if (copy == NULL) {
@@ -30,107 +76,111 @@ double benchmarkSort( const char *name, SortFunction sortFunction, const int *or
 
     clock_gettime(CLOCK_MONOTONIC, &end);
 
-    double elapsed = (end.tv_sec - start.tv_sec) + (end.tv_nsec - start.tv_nsec) / 1000000000.0;
+    //Milliseconds
+    double elapsed = (end.tv_sec - start.tv_sec) * 1000.0  + (end.tv_nsec - start.tv_nsec) / 1000000000.0;
 
     printf("%-15s: %.9f seconds\n", name, elapsed);
-
-    /* บันทึกหนึ่งแถวลง CSV */
-    fprintf(csv, "%s,%d,%d,%.9f\n",name, round, count, elapsed);
 
     free(copy);
     return elapsed;
 }
 
 int main(void)
-{   
+{
     int datasetNumber;
 
     printf("Enter dataset number: ");
-    scanf("%d",&datasetNumber);
+    scanf("%d", &datasetNumber);
 
-    char datasetFilename[100];
-    snprintf(datasetFilename, sizeof(datasetFilename), "./datasets/random_%d.txt", datasetNumber);
+    char randomFilename[100];
+    char sortedFilename[100];
+    char reverseFilename[100];
 
-    FILE *file = fopen(datasetFilename, "r");
-    
-    // FILE *file = fopen("./datasets/random_50.txt", "r");
+    snprintf( randomFilename, sizeof(randomFilename), "./datasets/random_%d.txt", datasetNumber);
+    snprintf( sortedFilename, sizeof(sortedFilename), "./datasets/sorted_%d.txt", datasetNumber);
+    snprintf( reverseFilename, sizeof(reverseFilename), "./datasets/reverse_%d.txt", datasetNumber);
 
-    if (file == NULL) {
-        perror("Cannot open dataset");
+    int *randomSet = NULL;
+    int *sortedSet = NULL;
+    int *reverseSet = NULL;
+
+    int randomCount = 0;
+    int sortedCount = 0;
+    int reverseCount = 0;
+
+    if (!loadDataset(randomFilename, &randomSet, &randomCount)) {
         return 1;
     }
 
-    int capacity = 10;
-    int count = 0;
-    int *set = malloc(capacity * sizeof(int));
-
-    if (set == NULL) {
-        fclose(file);
+    if (!loadDataset(sortedFilename, &sortedSet, &sortedCount)) {
+        free(randomSet);
         return 1;
     }
 
-    while (fscanf(file, "%d", &set[count]) == 1) {
-        count++;
-
-        if (count == capacity) {
-            capacity *= 2;
-
-            int *newSet = realloc(set, capacity * sizeof(int));
-
-            if (newSet == NULL) {
-                free(set);
-                fclose(file);
-                return 1;
-            }
-
-            set = newSet;
-        }
+    if (!loadDataset(reverseFilename, &reverseSet, &reverseCount)) {
+        free(randomSet);
+        free(sortedSet);
+        return 1;
     }
-
-    fclose(file);
 
     char filename[100];
-    snprintf(filename, sizeof(filename),"sorting_%d_results.csv", datasetNumber);
 
+    snprintf( filename, sizeof(filename), "../data/output/sorting_%d_results.csv", datasetNumber);
     FILE *csv = fopen(filename, "w");
 
     if (csv == NULL) {
         perror("Cannot create CSV file");
-        free(set);
+        free(randomSet);
+        free(sortedSet);
+        free(reverseSet);
         return 1;
     }
-    fprintf(csv, "algorithm,round,dataset_size,elapsed_seconds\n");
 
-    
-    printf("Dataset size: %d\n\n", count);
+    fprintf(
+        csv,
+        "algorithm,round,dataset_size,"
+        "elapsed_seconds_random,"
+        "elapsed_seconds_sorted,"
+        "elapsed_seconds_reverse\n"
+    );
 
-    for(int i = 0;i<10;i++){
-        printf("round %d :",i);
-        benchmarkSort("Bubble Sort", bubbleSort, set, count, csv,i+1);
+    printf("Random dataset size: %d\n", randomCount);
+    printf("Sorted dataset size: %d\n", sortedCount);
+    printf("Reverse dataset size: %d\n\n", reverseCount);
+
+    const char *algorithmNames[] = {
+        "Bubble Sort",
+        "Insertion Sort",
+        "Merge Sort",
+        "Quick Sort",
+        "Selection Sort"
+    };
+
+    SortFunction sortFunctions[] = {
+        bubbleSort,
+        insertionSort,
+        mergeSort,
+        quickSort,
+        selectionSort
+    };
+
+    for (int algorithm = 0; algorithm < 5; algorithm++) {
+        for (int round = 0; round < 10; round++) {
+            printf("%s - round %d:\n", algorithmNames[algorithm], round + 1);
+
+            double randomTime = benchmarkSort(algorithmNames[algorithm], sortFunctions[algorithm],randomSet,randomCount);
+            double sortedTime = benchmarkSort(algorithmNames[algorithm],sortFunctions[algorithm],sortedSet,sortedCount);
+            double reverseTime = benchmarkSort(algorithmNames[algorithm],sortFunctions[algorithm],reverseSet,reverseCount);
+
+            fprintf(csv,"%s,%d,%d,%.9f,%.9f,%.9f\n",algorithmNames[algorithm],round + 1,randomCount,randomTime,sortedTime,reverseTime);
+        }
     }
 
-    for(int i = 0;i<10;i++){
-        printf("round %d :",i);
-        benchmarkSort("Insertion Sort", insertionSort, set, count, csv,i+1);
-    }
+    free(randomSet);
+    free(sortedSet);
+    free(reverseSet);
 
-    for(int i = 0;i<10;i++){
-        printf("round %d :",i);
-        benchmarkSort("Merge Sort", mergeSort, set, count, csv,i+1);
-    }
-
-    for(int i = 0;i<10;i++){
-        printf("round %d :",i);
-        benchmarkSort("Quick Sort", quickSort, set, count, csv,i+1);
-    }
-
-    for(int i = 0;i<10;i++){
-        printf("round %d :",i);
-        benchmarkSort("Selection Sort", selectionSort, set, count, csv,i+1);
-    }
-
-    free(set);
     fclose(csv);
-    return 0;
 
+    return 0;
 }
