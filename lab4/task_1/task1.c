@@ -1,10 +1,7 @@
 #include <stdio.h>
 #include <string.h>
-
-typedef struct {
-    char portfolioid[10];
-    double riskscore;
-}Portfolio;
+#include "PortfolioStruct.h"
+#include "heapSort.c"
 
 int main(){
     int count;
@@ -12,15 +9,20 @@ int main(){
     char portid[10];
 
     scanf("%d",&count);
-    Portfolio portfolio[count];
+    Portfolio portfolios[count];
     for (int i = 0; i < count;i++){
         scanf("%9s : %lf", portid, &buffer);
-        strcpy(portfolio[i].portfolioid,portid);
-        portfolio[i].riskscore = buffer;
+        strcpy(portfolios[i].portfolioid,portid);
+        portfolios[i].riskscore = buffer;
     }
-    int len = sizeof(portfolio)/sizeof(Portfolio);
+    int len = sizeof(portfolios)/sizeof(Portfolio);
+    printf("Unsorted\n");
     for(int i = 0; i < len; i++){
-        printf("%s : %lf\n", portfolio[i].portfolioid,portfolio[i].riskscore);
+        printf("%s : %lf\n", portfolios[i].portfolioid,portfolios[i].riskscore);
     }
-
+    heapSort(portfolios,count);
+    printf("Sorted\n");
+    for(int i = 0; i < len; i++){
+        printf("%s : %lf\n", portfolios[i].portfolioid,portfolios[i].riskscore);
+    }
 }
