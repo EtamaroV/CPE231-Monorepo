@@ -64,5 +64,6 @@ Makefile.in
 .DS_Store
 Thumbs.db
 
-task1
-task2
+task[0-9]*
+!task[0-9]*.c
+!task[0-9]*.h
