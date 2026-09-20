@@ -64,6 +64,8 @@ Makefile.in
 .DS_Store
 Thumbs.db
 
+tempCodeRunnerFile.*
+
 task[0-9]*
 !task[0-9]*/
 !task[0-9]*.*
