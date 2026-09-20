@@ -1,0 +1,34 @@
+name: Release Labs
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'lab*/**'
+  workflow_dispatch:
+
+jobs:
+  build-and-release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Zip Labs
+        run: |
+          mkdir -p dist
+          for d in lab*/; do
+            lab_name=$(basename "$d")
+            zip -r "dist/${lab_name}.zip" "$lab_name"
+          done
+
+      - name: Update Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          name: "CPE231 Archives"
+          body: "Standalone archives for each lab project. Updated automatically on commit ${{ github.sha }}."
+          files: dist/*.zip
+          make_latest: true
