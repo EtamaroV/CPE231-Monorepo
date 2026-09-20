@@ -16,6 +16,12 @@ jobs:
       - name: Checkout Repository
         uses: actions/checkout@v4
 
+      - name: Set Release Metadata
+        id: vars
+        run: |
+          echo "short_sha=$(git rev-parse --short HEAD)" >> $GITHUB_OUTPUT
+          echo "date=$(TZ='Asia/Bangkok' date '+%Y-%m-%d %H:%M:%S')" >> $GITHUB_OUTPUT
+
       - name: Zip Labs
         run: |
           mkdir -p dist
@@ -29,6 +35,9 @@ jobs:
         with:
           tag_name: latest
           name: "CPE231 Archives"
-          body: "Standalone archives for each lab project. Updated automatically on commit ${{ github.sha }}."
+          body: |
+            Standalone archives for each lab project.
+            - **Last Updated:** ${{ steps.vars.outputs.date }} (ICT)
+            - **Commit:** [${{ steps.vars.outputs.short_sha }}](${{ github.server_url }}/${{ github.repository }}/commit/${{ github.sha }})
           files: dist/*.zip
           make_latest: true
