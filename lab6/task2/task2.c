@@ -20,7 +20,7 @@ int main() {
 
     int **knapsack = (int**) malloc(brands_count + 1 * sizeof(int));
     for (int i = 0; i < brands_count + 1; i++) {
-        knapsack[i] = (int*) calloc(max_time + 1, sizeof(int));
+        knapsack[i] = (int*) calloc(max_time + 1, sizeof(int*));
     }
 
     for (int n = 1; n < brands_count + 1; n++) {
