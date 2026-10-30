@@ -20,14 +20,14 @@ int main()
     }
 
     int **knapsack = (int **)malloc(brands_count + 1 * sizeof(int));
-    for (int i = 0; i < brands_count + 1; i++)
+    for (int i = 0; i <= brands_count; i++)
     {
         knapsack[i] = (int *)calloc(max_time + 1, sizeof(int *));
     }
 
-    for (int n = 1; n < brands_count + 1; n++)
+    for (int n = 1; n <= brands_count; n++)
     {
-        for (int w = 1; w < max_time + 1; w++)
+        for (int w = 1; w <= max_time; w++)
         {
             if (w < brands[n - 1].time)
             {
