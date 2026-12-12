@@ -96,9 +96,9 @@ int main(void)
     char sortedFilename[100];
     char reverseFilename[100];
 
-    snprintf( randomFilename, sizeof(randomFilename), "./datasets/random_%d.txt", datasetNumber);
-    snprintf( sortedFilename, sizeof(sortedFilename), "./datasets/sorted_%d.txt", datasetNumber);
-    snprintf( reverseFilename, sizeof(reverseFilename), "./datasets/reverse_%d.txt", datasetNumber);
+    snprintf( randomFilename, sizeof(randomFilename), "../data/input/random_%d.txt", datasetNumber);
+    snprintf( sortedFilename, sizeof(sortedFilename), "../data/input/sorted_%d.txt", datasetNumber);
+    snprintf( reverseFilename, sizeof(reverseFilename), "../data/input/reverse_%d.txt", datasetNumber);
 
     int *randomSet = NULL;
     int *sortedSet = NULL;
