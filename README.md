@@ -3,7 +3,7 @@
 ![C](https://img.shields.io/badge/C-00599C?style=for-the-badge&logo=c&logoColor=white)
 ![C++](https://img.shields.io/badge/C%2B%2B-00599C?style=for-the-badge&logo=cplusplus&logoColor=white)
 
-คลังรวมงานแล็บสำหรับรายวิชา **CPE231 Algorithms** พัฒนาด้วยภาษา C และ C++ ครอบคลุมเรื่องอัลกอริทึมการเรียงลำดับ (Sorting Algorithms), Brute Force & Exhaustive Search และ Dynamic Programming
+คลังรวมงานแล็บสำหรับรายวิชา **CPE231 Algorithms** พัฒนาด้วยภาษา C และ C++ ครอบคลุมเรื่อง Sorting Algorithm Comparisons, Heap Sort & Distribution Sort, Brute Force & Exhaustive Search และ Dynamic Programming
 
 ## โครงสร้างโปรเจกต์
 
@@ -12,6 +12,23 @@
 ├── .github/
 │   └── workflows/
 │       └── release-labs.yml
+├── lab3/
+│   ├── README.md
+│   ├── data/
+│   │   └── output/
+│   ├── docs/
+│   │   ├── chapters/
+│   │   ├── compile.sh
+│   │   └── main.tex
+│   └── src/
+│       ├── sorting/
+│       │   ├── bubbleSort.c
+│       │   ├── insertionSort.c
+│       │   ├── mergeSort.c
+│       │   ├── quickSort.c
+│       │   └── selectionSort.c
+│       ├── generate_datasets.py
+│       └── main.c
 ├── lab4/
 │   ├── task1/
 │   │   ├── PortfolioStruct.h
@@ -37,7 +54,12 @@
 
 ## รายการแล็บ
 
-### Lab 4 — Sorting Algorithms
+### Lab 3 — Sorting Algorithm Comparisons
+- **Benchmark ([lab3/src/main.c](lab3/src/main.c), [lab3/src/sorting/](lab3/src/sorting/))**: วัดและเปรียบเทียบประสิทธิภาพเชิงประจักษ์ของอัลกอริทึมการเรียงลำดับ 5 ชนิด ได้แก่ **Bubble Sort**, **Insertion Sort**, **Selection Sort**, **Merge Sort** และ **Quick Sort** บนชุดข้อมูล 3 รูปแบบ (`random`, `sorted`, `reverse`) อัลกอริทึมละ 10 รอบ และบันทึกผลลัพธ์ลงใน `lab3/data/output/sorting_<n>_results.csv`
+- **Dataset Generator ([lab3/src/generate_datasets.py](lab3/src/generate_datasets.py))**: สคริปต์ Python 3 สำหรับสร้างชุดข้อมูลทดสอบเพิ่มเติม
+- **Report ([lab3/docs/main.tex](lab3/docs/main.tex), [compile.sh](lab3/docs/compile.sh))**: รายงานผลการทดลองฉบับภาษาไทย (LaTeX) สามารถคอมไพล์เป็น PDF ด้วย `xelatex` และ `bibtex` *(ดูรายละเอียดเพิ่มเติมได้ที่ [lab3/README.md](lab3/README.md))*
+
+### Lab 4 — Heap Sort & Distribution Sort
 - **Task 1 ([lab4/task1/task1.c](lab4/task1/task1.c), [heapSort.c](lab4/task1/heapSort.c), [PortfolioStruct.h](lab4/task1/PortfolioStruct.h))**: **Heap Sort** เรียงลำดับข้อมูล `Portfolio` (`portfolioid`, `riskscore`) จากน้อยไปมากตาม `riskscore` (รับจำนวน `N` ตามด้วยข้อมูลรูปแบบ `<portfolioid> : <riskscore>`)
 - **Task 2 ([lab4/task2/task2.c](lab4/task2/task2.c))**: **Counting Sort (Stable)** เรียงลำดับคำสั่งซื้อ `Order` (`orderId`, `priceInCents`) ตามราคา (รับจำนวนคำสั่งซื้อ ตามด้วยข้อมูลรูปแบบ `<orderId> <priceInCents>`)
 
@@ -56,8 +78,20 @@
 ### สิ่งที่ต้องมี (Prerequisites)
 - `gcc` สำหรับคอมไพล์ไฟล์ภาษา C (`.c`)
 - `g++` ที่รองรับมาตรฐาน **C++11** ขึ้นไป สำหรับคอมไพล์ไฟล์ภาษา C++ (`.cpp`)
+- `python3` สำหรับรันสคริปต์สร้างชุดข้อมูลใน Lab 3 (ถ้าต้องการสร้างชุดข้อมูลเพิ่มเติม)
 
 ### คำสั่งคอมไพล์และรัน
+
+**Lab 3** *(ต้องรันจากภายในโฟลเดอร์ `lab3/src` เพื่อให้อ้างอิงพาธ `../data/` ได้ถูกต้อง)*
+```bash
+# รันโปรแกรม Benchmark
+cd lab3/src
+gcc main.c -o main && ./main
+
+# (ตัวเลือก) สร้างชุดข้อมูลทดสอบเพิ่มเติม
+cd lab3/src
+python3 generate_datasets.py
+```
 
 **Lab 4**
 ```bash
