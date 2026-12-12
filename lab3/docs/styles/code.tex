@@ -1,0 +1,49 @@
+\usepackage{listings}
+\usepackage{xcolor}
+
+% กำหนดสีสำหรับ Syntax Highlighting ภาษา C
+\definecolor{codebg}{RGB}{248, 249, 250}
+\definecolor{codeframe}{RGB}{220, 224, 230}
+\definecolor{codekeyword}{RGB}{0, 51, 179}
+\definecolor{codecomment}{RGB}{128, 128, 128}
+\definecolor{codestring}{RGB}{6, 125, 23}
+\definecolor{codenumber}{RGB}{150, 150, 150}
+\definecolor{codedirective}{RGB}{139, 0, 139}
+
+% สไตล์หลักสำหรับแสดงซอร์สโค้ดภาษา C
+\lstdefinestyle{cstyle}{
+    language=C,
+    backgroundcolor=\color{codebg},
+    frame=single,
+    rulecolor=\color{codeframe},
+    basicstyle=\ttfamily\footnotesize\linespread{1.0}\selectfont,
+    keywordstyle=\color{codekeyword}\bfseries,
+    commentstyle=\color{codecomment}\itshape,
+    stringstyle=\color{codestring},
+    numbers=left,
+    numbersep=7pt,
+    numberstyle=\tiny\color{codenumber},
+    xleftmargin=1.8em,
+    framexleftmargin=1.8em,
+    framexrightmargin=0pt,
+    xrightmargin=0pt,
+    stepnumber=1,
+    tabsize=4,
+    showspaces=false,
+    showstringspaces=false,
+    showtabs=false,
+    breaklines=true,
+    breakatwhitespace=false,
+    captionpos=b,
+    keepspaces=true,
+    columns=fullflexible,
+    morekeywords={size_t, uint8_t, uint16_t, uint32_t, int8_t, int16_t, int32_t, bool, true, false, NULL},
+    directivestyle=\color{codedirective}
+}
+
+% กำหนดให้ cstyle เป็นสไตล์เริ่มต้น
+\lstset{style=cstyle}
+
+% กำหนดข้อความคำบรรยายโค้ดเป็นภาษาไทย
+\renewcommand{\lstlistingname}{โค้ดที่}
+\renewcommand{\lstlistlistingname}{สารบัญโค้ด}

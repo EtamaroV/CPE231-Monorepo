@@ -1,0 +1,83 @@
+bin/*
+build/*
+!bin/.gitkeep
+!build/.gitkeep
+*.o
+*.out
+
+data/input/*
+
+!data/input/.gitkeep
+!data/output/.gitkeep
+
+src/main.dSYM/*
+*.dSYM
+
+docs/figures/*
+!docs/figures/.gitkeep
+
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+*.fdb_latexmk
+*.fls
+*.bbl
+*.blg
+*.bcf
+*.run.xml
+*.idx
+*.ilg
+*.ind
+
+*.pdf
+
+.DS_Store
+.vscode/
+.idea/
+.junie/
+
+# Prerequisites
+*.d
+
+# Object files & Intermediate files
+*.o
+*.ko
+*.obj
+*.elf
+*.ilk
+*.map
+*.exp
+
+# Precompiled Headers
+*.gch
+*.pch
+
+# Libraries & Archives
+*.lib
+*.a
+*.la
+*.lo
+
+# Shared libraries (OS specific)
+*.dll
+*.so
+*.so.*
+*.dylib
+
+# Executables
+*.exe
+*.out
+*.app
+*.i*86
+*.x86_64
+*.hex
+
+# Debug files
+*.dSYM/
+*.su
+*.idb
+*.pdb
+
+src/main
