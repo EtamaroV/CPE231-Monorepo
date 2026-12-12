@@ -6,12 +6,32 @@ build/*
 *.out
 
 data/input/*
-data/output/*
+
 !data/input/.gitkeep
 !data/output/.gitkeep
 
+src/main.dSYM/*
+*.dSYM
+
 docs/figures/*
 !docs/figures/.gitkeep
+
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+*.fdb_latexmk
+*.fls
+*.bbl
+*.blg
+*.bcf
+*.run.xml
+*.idx
+*.ilg
+*.ind
+
+*.pdf
 
 .DS_Store
 .vscode/

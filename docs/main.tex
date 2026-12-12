@@ -1,7 +1,45 @@
-\documentclass[12pt, a4paper]{report}
+\documentclass[journal]{IEEEtran}
 
-\usepackage[utf8]{inputenc}
 \usepackage{graphicx}
-\usepackage{hyperref}
+\usepackage[hidelinks]{hyperref}
+\urlstyle{same}
+\usepackage{amsmath}
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{setspace}
 
-\title{การออกแบบและการทดลองเพื่อวัดประสิทธิภาพของอัลกอริทึมการเรียงลําดับ}
+\setmainlanguage{thai}
+\setotherlanguage{english}
+
+\XeTeXlinebreaklocale "th"
+\XeTeXlinebreakskip = 0pt plus 0.2pt minus 0.1pt
+
+\defaultfontfeatures{Mapping=tex-text}
+
+\setmainfont{TH Sarabun New}[Scale = 1.23]
+\newfontfamily\thaifont{TH Sarabun New}[Scale = 1.23]
+\newfontfamily\thaifonttt{TH Sarabun New}[Scale = 1.23]
+\setmonofont{Menlo}[Scale=0.85]
+
+\setstretch{1.2}
+\renewcommand{\thetable}{\arabic{table}}
+\input{styles/code}
+\input{chapters/00_title}
+\raggedbottom
+\begin{document}
+    \maketitle
+
+\input{chapters/00_abstract}
+\input{chapters/01_introduction}
+\input{chapters/02_literature_review}
+\input{chapters/03_methodology}
+\input{chapters/04_results}
+\input{chapters/05_conclusion}
+
+    \renewcommand{\refname}{บรรณานุกรม}
+    \bibliographystyle{IEEEtran}
+    \nocite{*}
+    \bibliography{refs/references}
+\end{document}

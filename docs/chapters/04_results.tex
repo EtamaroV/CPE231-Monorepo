@@ -1,0 +1,192 @@
+\section{ผลการทดลอง}
+บทนี้นำเสนอผลการทดลองวัดประสิทธิภาพของอัลกอริทึมทั้ง 5 ชนิด ทั้งในรูปแบบตารางเวลา กราฟเปรียบเทียบกับ Big-O การวิเคราะห์ภาพรวม และการตอบคำถามของการทดลอง
+
+
+
+\subsection{การประมวลผลเชิงตัวเลข}
+ตารางที่~\ref{tab:results_random}, \ref{tab:results_sorted} และ~\ref{tab:results_reverse} แสดงเวลาเฉลี่ย (ms) จากการทดสอบ 10 รอบ บนชุดข้อมูลแต่ละรูปแบบตามขนาด $n$
+
+\begin{table*}[htbp]
+    \caption{ผลเวลาการประมวลผลเฉลี่ย (ms) บนชุดข้อมูลแบบสุ่ม (Random Dataset)}
+    \label{tab:results_random}
+    \centering
+    \renewcommand{\arraystretch}{1.2}
+    \begin{tabular}{|r|r|r|r|r|r|}
+        \hline
+        \textbf{ขนาดข้อมูล ($n$)} & \textbf{Bubble Sort} & \textbf{Insertion Sort} & \textbf{Merge Sort} & \textbf{Quick Sort} & \textbf{Selection Sort} \\
+        \hline
+        50      & 0.0086      & 0.0050      & 0.0057  & 0.0035 & 0.0057 \\
+        1,000   & 1.6519      & 0.5586      & 0.0431  & 0.0379 & 0.4806 \\
+        5,000   & 17.8535     & 9.7063      & 0.3190  & 0.2572 & 9.6481 \\
+        10,000  & 65.0965     & 37.9669     & 0.6894  & 0.6254 & 37.2614 \\
+        50,000  & 1,591.0213  & 937.2363    & 4.2477  & 3.8169 & 888.1575 \\
+        100,000 & 6,951.1649  & 3,763.2917  & 9.0675  & 8.1965 & 3,534.9135 \\
+        200,000 & 37,356.9494 & 15,113.7025 & 19.4429 & 17.4909 & 14,131.0223 \\
+        \hline
+    \end{tabular}
+\end{table*}
+
+\begin{table*}[htbp]
+    \caption{ผลเวลาการประมวลผลเฉลี่ย (ms) บนชุดข้อมูลที่เรียงลำดับล่วงหน้า (Sorted Dataset)}
+    \label{tab:results_sorted}
+    \centering
+    \renewcommand{\arraystretch}{1.2}
+    \begin{tabular}{|r|r|r|r|r|r|}
+        \hline
+        \textbf{ขนาดข้อมูล ($n$)} & \textbf{Bubble Sort} & \textbf{Insertion Sort} & \textbf{Merge Sort} & \textbf{Quick Sort} & \textbf{Selection Sort} \\
+        \hline
+        50      & 0.0060      & 0.0005 & 0.0051 & 0.0022 & 0.0052 \\
+        1,000   & 0.9569      & 0.0012 & 0.0327 & 0.0178 & 0.4241 \\
+        5,000   & 10.1503     & 0.0041 & 0.1558 & 0.1028 & 9.7824 \\
+        10,000  & 39.9368     & 0.0083 & 0.3284 & 0.1929 & 35.2120 \\
+        50,000  & 974.7390    & 0.0413 & 1.8132 & 1.1547 & 879.9832 \\
+        100,000 & 3,906.3253  & 0.0771 & 3.7607 & 2.4256 & 3,517.0261 \\
+        200,000 & 15,601.8158 & 0.1473 & 8.3453 & 5.0961 & 14,082.5000 \\
+        \hline
+    \end{tabular}
+\end{table*}
+
+\begin{table*}[htbp]
+    \caption{ผลเวลาการประมวลผลเฉลี่ย (ms) บนชุดข้อมูลที่เรียงลำดับย้อนกลับ (Reverse-Sorted Dataset)}
+    \label{tab:results_reverse}
+    \centering
+    \renewcommand{\arraystretch}{1.2}
+    \begin{tabular}{|r|r|r|r|r|r|}
+        \hline
+        \textbf{ขนาดข้อมูล ($n$)} & \textbf{Bubble Sort} & \textbf{Insertion Sort} & \textbf{Merge Sort} & \textbf{Quick Sort} & \textbf{Selection Sort} \\
+        \hline
+        50      & 0.0108      & 0.0103      & 0.0045 & 0.0029 & 0.0058 \\
+        1,000   & 1.8429      & 1.0972      & 0.0324 & 0.0256 & 0.4493 \\
+        5,000   & 22.1747     & 19.1749     & 0.1527 & 0.1277 & 9.2944 \\
+        10,000  & 82.6906     & 75.7417     & 0.3201 & 0.2693 & 37.1608 \\
+        50,000  & 2,060.7366  & 1,879.8339  & 1.8156 & 1.4915 & 928.6099 \\
+        100,000 & 8,271.4590  & 7,535.8446  & 3.7584 & 3.1617 & 3,713.3731 \\
+        200,000 & 33,112.2618 & 30,149.9150 & 8.4436 & 6.5734 & 14,834.1624 \\
+        \hline
+    \end{tabular}
+\end{table*}
+
+\subsection{การวิเคราะห์ผลการทดลองรายขั้นตอนวิธี}
+วิเคราะห์พฤติกรรมของแต่ละอัลกอริทึมบนข้อมูล 3 รูปแบบ เปรียบเทียบกับ Big-O:
+
+\subsubsection{Bubble Sort}
+Bubble Sort ทำงานช้าที่สุดในเกือบทุกกรณี และมีอัตราการเติบโตของเวลาเป็นพาราโบลา $\mathrm{O}(n^2)$ ชัดเจน (รูปที่~\ref{fig:bubble_bigo}) ที่ $n=200{,}000$ ใช้เวลาสูงถึง $37{,}356.95\text{ ms}$ บนข้อมูลสุ่ม และ $33{,}112.26\text{ ms}$ บนข้อมูลเรียงย้อนกลับ เนื่องจากต้องเปรียบเทียบ $\frac{n(n-1)}{2}$ ครั้งและสลับตำแหน่งข้อมูลบ่อยครั้ง แม้บนข้อมูลที่เรียงลำดับอยู่แล้ว (Sorted) ก็ยังใช้เวลาถึง $15{,}601.82\text{ ms}$ เพราะไม่ได้ใส่ Early Exit Flag ตรวจสอบการจบลูป
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\columnwidth]{images/Bubble.png}
+    \caption{การเปรียบเทียบเวลาทำงานของ Bubble Sort บนข้อมูล 3 รูปแบบกับเส้นอัตราการเติบโต $\mathrm{O}(n^2)$}
+    \label{fig:bubble_bigo}
+\end{figure}
+
+\subsubsection{Insertion Sort}
+Insertion Sort มีความต่างของประสิทธิภาพระหว่างกรณีดีที่สุดและแย่ที่สุดมากที่สุด (รูปที่~\ref{fig:insertion_bigo}):
+\begin{itemize}
+    \item \textbf{ข้อมูลเรียงลำดับแล้ว (Sorted):} เร็วที่สุดในทุกอัลกอริทึม ที่ $n=200{,}000$ ใช้เวลาเพียง $0.1473\text{ ms}$ (เร็วกว่า Quick Sort 34 เท่า) เนื่องจากเงื่อนไขลูปหยุดทันที ความซับซ้อนจึงลดรูปเป็น $\mathrm{O}(n)$
+    \item \textbf{ข้อมูลเรียงย้อนกลับ (Reverse):} ประสิทธิภาพตกลงมาก โดยใช้เวลาถึง $30{,}149.92\text{ ms}$ ที่ $n=200{,}000$ เพราะต้องเลื่อนสมาชิกทุกตัวไปจนสุด กลายเป็น $\mathrm{O}(n^2)$
+\end{itemize}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\columnwidth]{images/Insertion.png}
+    \caption{การเปรียบเทียบเวลาทำงานของ Insertion Sort กับเส้นอัตราการเติบโต $\mathrm{O}(n)$ ในกรณี Sorted และ $\mathrm{O}(n^2)$ ในกรณีทั่วไป}
+    \label{fig:insertion_bigo}
+\end{figure}
+
+\subsubsection{Merge Sort}
+Merge Sort มีประสิทธิภาพสม่ำเสมอในข้อมูลทุกรูปแบบตามฟังก์ชัน $\mathrm{O}(n \log n)$ (รูปที่~\ref{fig:merge_bigo}) ที่ขนาด $n=200{,}000$ ใช้เวลา $19.44\text{ ms}$ บนข้อมูลสุ่ม และราว $8.3$--$8.4\text{ ms}$ บนข้อมูลเรียงลำดับแล้วและเรียงย้อนกลับ โดยช้ากว่า Quick Sort เล็กน้อยเนื่องจากมีค่าใช้จ่ายในการจัดสรรหน่วยความจำชั่วคราวและคัดลอกข้อมูล
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\columnwidth]{images/Merge.png}
+    \caption{การเปรียบเทียบเวลาทำงานของ Merge Sort บนข้อมูล 3 รูปแบบกับเส้นอัตราการเติบโต $\mathrm{O}(n \log n)$}
+    \label{fig:merge_bigo}
+\end{figure}
+
+\subsubsection{Quick Sort}
+Quick Sort ทำงานเร็วที่สุดในภาพรวม โดยเฉพาะบนข้อมูลสุ่มใช้เวลาเพียง $17.49\text{ ms}$ ที่ $n=200{,}000$ (รูปที่~\ref{fig:quick_bigo}) เพราะจัดเรียงข้อมูลภายในอาร์เรย์เดิมได้โดยตรงโดยไม่ต้องสร้างอาร์เรย์ใหม่
+
+นอกจากนี้ การเลือก Pivot จากตำแหน่งกึ่งกลาง ($l + \frac{r-l}{2}$) ช่วยป้องกันปัญหา Worst Case บนข้อมูลที่เรียงลำดับแล้ว ($5.10\text{ ms}$) และเรียงย้อนกลับ ($6.57\text{ ms}$) ทำให้อัลกอริทึมยังคงอัตราการเติบโตที่ $\mathrm{O}(n \log n)$ ได้ในข้อมูลทุกรูปแบบ
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\columnwidth]{images/Quick.png}
+    \caption{การเปรียบเทียบเวลาทำงานของ Quick Sort (Middle Pivot) บนข้อมูล 3 รูปแบบกับเส้นอัตราการเติบโต $\mathrm{O}(n \log n)$}
+    \label{fig:quick_bigo}
+\end{figure}
+
+\subsubsection{Selection Sort}
+Selection Sort ใช้เวลาแทบจะเท่ากันในข้อมูลทุกรูปแบบที่ขนาด $n$ เดียวกัน (รูปที่~\ref{fig:selection_bigo}) ที่ $n=200{,}000$ ใช้เวลาราว $14{,}082$--$14{,}834\text{ ms}$ ยืนยันพฤติกรรม $\Theta(n^2)$ ในทุกกรณี เพราะต้องวนค้นหาค่าน้อยที่สุดจนครบเสมอ แต่เร็วกว่า Bubble Sort เกือบ 3 เท่าบนข้อมูลสุ่ม เพราะสลับข้อมูลสูงสุดเพียง $n$ ครั้ง
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\columnwidth]{images/Selection.png}
+    \caption{การเปรียบเทียบเวลาทำงานของ Selection Sort บนข้อมูล 3 รูปแบบกับเส้นอัตราการเติบโต $\mathrm{O}(n^2)$}
+    \label{fig:selection_bigo}
+\end{figure}
+
+\subsection{การเปรียบเทียบประสิทธิภาพโดยภาพรวม}
+รูปที่~\ref{fig:overall_random}, \ref{fig:overall_sorted} และ~\ref{fig:overall_reverse} เปรียบเทียบประสิทธิภาพรวมของทั้ง 5 อัลกอริทึมในแต่ละรูปแบบข้อมูลตามขนาด $n$
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\columnwidth]{images/RandomAll.png}
+    \caption{กราฟเปรียบเทียบเวลาการทำงานของขั้นตอนวิธีทั้ง 5 ชนิดบนชุดข้อมูลแบบสุ่ม (Random Dataset)}
+    \label{fig:overall_random}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\columnwidth]{images/SortedAll.png}
+    \caption{กราฟเปรียบเทียบเวลาการทำงานของขั้นตอนวิธีทั้ง 5 ชนิดบนชุดข้อมูลที่เรียงลำดับแล้ว (Sorted Dataset)}
+    \label{fig:overall_sorted}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\columnwidth]{images/ReverseAll.png}
+    \caption{กราฟเปรียบเทียบเวลาการทำงานของขั้นตอนวิธีทั้ง 5 ชนิดบนชุดข้อมูลที่เรียงลำดับย้อนกลับ (Reverse-Sorted Dataset)}
+    \label{fig:overall_reverse}
+\end{figure}
+
+\subsection{ตอบคำถามหลักของการทดลอง}
+สรุปคำตอบของคำถามการทดลองทั้ง 6 ข้อ ดังนี้:
+
+\subsubsection{RQ1: เมื่อขนาดข้อมูลเพิ่มขึ้น เวลาในการทำงานเปลี่ยนแปลงอย่างไร?}
+\begin{itemize}
+    \item \textbf{กลุ่ม $\mathrm{O}(n^2)$ (Bubble, Selection, และ Insertion ใน Worst Case):} เวลาเพิ่มขึ้นแบบพาราโบลา เมื่อข้อมูลเพิ่ม 10 เท่า เวลาจะเพิ่มขึ้นราว 100 เท่า โดยที่ $n \ge 50{,}000$ จะเริ่มช้าจนไม่เหมาะกับการใช้งานจริง
+    \item \textbf{กลุ่ม $\mathrm{O}(n \log n)$ (Merge, Quick):} เวลาเพิ่มขึ้นอย่างช้าๆ ในลักษณะเกือบเป็นเส้นตรง แม้ที่ $n=200{,}000$ ก็ยังใช้เวลาไม่เกิน $20\text{ ms}$
+\end{itemize}
+
+\subsubsection{RQ2: Algorithm ใดมีประสิทธิภาพดีที่สุดจากผลการทดลอง?}
+\begin{itemize}
+    \item \textbf{ข้อมูลสุ่ม (Random):} Quick Sort เร็วที่สุด ($17.49\text{ ms}$ ที่ $n=200{,}000$) รองลงมาคือ Merge Sort ($19.44\text{ ms}$)
+    \item \textbf{ข้อมูลเรียงแล้ว (Sorted):} Insertion Sort เร็วที่สุด ($0.15\text{ ms}$ ที่ $n=200{,}000$) เนื่องจากมีความซับซ้อนระดับ $\mathrm{O}(n)$
+    \item \textbf{ข้อมูลเรียงย้อนกลับ (Reverse):} Quick Sort เร็วที่สุด ($6.57\text{ ms}$)
+\end{itemize}
+
+\subsubsection{RQ3: Algorithm ใดมีประสิทธิภาพต่ำที่สุด?}
+\begin{itemize}
+    \item \textbf{Bubble Sort:} ช้าที่สุดทั้งบนข้อมูลสุ่ม ($37{,}356.95\text{ ms}$) และข้อมูลเรียงย้อนกลับ ($33{,}112.26\text{ ms}$) เพราะต้องเปรียบเทียบและสลับข้อมูลบ่อยครั้ง
+\end{itemize}
+
+\subsubsection{RQ4: ผลการทดลองสอดคล้องกับ Theoretical Time Complexity หรือไม่?}
+สอดคล้องกับ Big-O ตามทฤษฎี:
+\begin{enumerate}
+    \item Selection Sort ใช้เวลาคงที่ในทุกกรณี สอดคล้องกับ $\Theta(n^2)$
+    \item Merge Sort ใช้เวลาระดับ $8.3$--$19.4\text{ ms}$ ในทุกกรณี สอดคล้องกับ $\Theta(n \log n)$
+    \item Quick Sort (Middle Pivot) ป้องกันปัญหา Worst Case ได้ สอดคล้องกับ $\mathrm{O}(n \log n)$
+\end{enumerate}
+
+\subsubsection{RQ5: เหตุใด Algorithms ที่มี Time Complexity เหมือนกันจึงอาจมี Execution Time แตกต่างกัน?}
+เกิดจากจำนวนครั้งของการเปรียบเทียบ (Comparisons) และการสลับ/คัดลอกข้อมูล (Swaps) ที่ต่างกัน:
+\begin{enumerate}
+    \item \textbf{Selection vs. Bubble Sort ($\mathrm{O}(n^2)$):} ทั้งสองวิธีมีจำนวนการเปรียบเทียบใกล้เคียงกัน แต่ Selection Sort มีการสลับข้อมูลน้อยกว่า Bubble Sort มาก ทำให้ลดภาระการเขียนหน่วยความจำและทำงานได้เร็วกว่า
+    \item \textbf{Quick vs. Merge Sort ($\mathrm{O}(n \log n)$):} แม้จะมีจำนวนการเปรียบเทียบใกล้เคียงกัน แต่ Quick Sort สลับข้อมูลภายในอาร์เรย์เดิมได้โดยตรง จึงมีการเคลื่อนย้ายข้อมูลน้อยกว่า Merge Sort ที่ต้องคอยคัดลอกข้อมูลเข้าออกอาร์เรย์ชั่วคราว
+\end{enumerate}
+
+\subsubsection{RQ6: ขนาดของข้อมูลมีผลต่อความแตกต่างของประสิทธิภาพมากน้อยเพียงใด?}
+\begin{itemize}
+    \item \textbf{ข้อมูลขนาดเล็ก ($n \le 1{,}000$):} ทุกอัลกอริทึมใช้เวลาไม่เกิน $2\text{ ms}$ จึงแทบไม่เห็นความแตกต่าง
+    \item \textbf{ข้อมูลขนาดใหญ่ ($n \ge 50{,}000$):} ความซับซ้อนของอัลกอริทึมจะส่งผลชัดเจน โดยที่ $n=200{,}000$ กลุ่ม $\mathrm{O}(n \log n)$ เร็วกว่ากลุ่ม $\mathrm{O}(n^2)$ มากกว่า 2,100 เท่า
+\end{itemize}
